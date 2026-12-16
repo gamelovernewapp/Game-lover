@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100b22">
+<title>Game lover — Player Space</title>
+<style>
+:root{--bg:#0c091b;--panel:#17122e;--panel2:#211a40;--line:#ffffff18;--text:#f8f5ff;--muted:#aaa2c3;--pink:#ff4fa4;--purple:#995cff;--blue:#53d5ff;--gold:#ffd36a;--green:#69e5b6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#54246c88,transparent 33%),radial-gradient(ellipse at 90% 90%,#1d347588,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.app{width:min(900px,100%);margin:auto;padding:18px 18px 100px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:22px;letter-spacing:-.6px}
+.brandmark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 8px 25px #a34eff55}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:#ffffff09;color:#d8d0ec;font-size:11px}
+.btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-weight:850;font-size:12px;box-shadow:0 7px 20px #a34eff35}
+.btn.ghost{background:#ffffff0a;border:1px solid var(--line);box-shadow:none}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(440px,100%);padding:28px;border:1px solid var(--line);border-radius:25px;background:#17122ff2;box-shadow:0 28px 90px #0009}
+.auth-card .brand{justify-content:center;margin-bottom:23px}
+.auth-card h1{text-align:center;font-size:27px;margin:0 0 6px}.sub{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#0b0818;padding:5px;border-radius:12px;margin-bottom:19px}
+.tab{border:0;border-radius:9px;padding:11px;background:transparent;color:var(--muted);font-weight:800;font-size:12px}.tab.active{background:linear-gradient(100deg,var(--pink),var(--purple));color:#fff}
+.field{margin-bottom:13px}.field label{display:block;color:#ddd5ed;font-size:11px;font-weight:750;margin-bottom:7px}
+.field input,.field select{width:100%;height:46px;border-radius:11px;border:1px solid var(--line);background:#0e0a20;color:white;padding:0 12px;outline:none}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #995cff20}
+.full{width:100%;height:47px}.message{min-height:19px;margin:10px 0 0;text-align:center;font-size:11px;color:#ff91b4}.message.ok{color:var(--green)}
+.auth-note{text-align:center;color:#817995;font-size:10px;line-height:1.6;margin:17px 0 0}
+.profile-hero{position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:24px;padding:20px;background:linear-gradient(115deg,#a34eff35,#ff4fa420,#43caff16);box-shadow:0 15px 50px #0003}
+.profile-hero:after{content:"✦";position:absolute;right:18px;top:-18px;font-size:115px;color:#ffffff0b;pointer-events:none}
+.profile-head{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.avatar-wrap{position:relative;flex:none}
+.avatar{width:76px;height:76px;border-radius:24px;border:2px solid #ffffff35;object-fit:cover;background:linear-gradient(135deg,var(--pink),var(--purple));display:grid;place-items:center;font-size:30px;font-weight:900;color:white}
+.avatar-edit{position:absolute;right:-5px;bottom:-5px;width:27px;height:27px;border-radius:50%;border:2px solid #17122e;background:var(--purple);color:#fff;font-size:13px}
+.player-info{min-width:0;flex:1}.player-info h1{font-size:22px;margin:0 0 5px;overflow-wrap:anywhere}.player-info p{font-size:11px;color:#c1b9d7;margin:0 0 8px;overflow-wrap:anywhere}
+.profile-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
+.stat{background:#ffffff09;border:1px solid var(--line);border-radius:16px;text-align:center;padding:13px 5px}
+.stat b{display:block;font-size:23px;letter-spacing:.3px}.stat span{font-size:11px;color:var(--muted)}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.meta-chip{border:1px solid var(--line);background:#ffffff08;border-radius:30px;padding:8px 11px;font-size:11px;color:#ddd5ef}
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
+.wallet{min-height:91px;border:1px solid #ffffff17;border-radius:18px;padding:15px;position:relative;overflow:hidden}
+.wallet:after{position:absolute;right:9px;bottom:-12px;font-size:48px;opacity:.3}
+.wallet.diamond{background:linear-gradient(120deg,#8d56ef45,#b18aff12)}.wallet.diamond:after{content:"💎"}
+.wallet.beans{background:linear-gradient(120deg,#e99a3b38,#ffcf6710)}.wallet.beans:after{content:"🫘"}
+.wallet span{font-size:12px;color:#e2daf2}.wallet b{display:block;font-size:25px;margin-top:5px}
+.return-card{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:17px;padding:17px;background:linear-gradient(100deg,#8c52e83b,#c34aff1a);margin-bottom:19px}
+.return-card b{font-size:13px}.return-card strong{font-size:17px;color:#d9b8ff;white-space:nowrap}
+.section-label{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#aaa0c4;margin:22px 3px 10px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu-btn{width:100%;min-height:72px;display:flex;align-items:center;gap:11px;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:#ffffff08;color:white;transition:.18s}
+.menu-btn:hover{background:#ffffff12;border-color:#a96aff70;transform:translateY(-1px)}
+.menu-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;font-size:21px;background:linear-gradient(135deg,#a64fff55,#ff4da633)}
+.menu-copy{min-width:0;flex:1}.menu-copy b{display:block;font-size:13px}.menu-copy small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.menu-value{color:#c8b5ec;font-size:11px;white-space:nowrap}.arrow{font-size:20px;color:#8e86a8}
+.panel{margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:17px;background:#17122feF}
+.panel h2{font-size:18px;margin:0 0 7px}.panel p{color:var(--muted);font-size:12px;line-height:1.7}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 8px calc(8px + env(safe-area-inset-bottom));background:#100b22f2;backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.nav-inner{width:min(620px,100%);margin:auto;display:flex;justify-content:space-around;align-items:center}
+.nav-btn{border:0;background:none;color:#aaa2bd;min-width:55px;display:grid;justify-items:center;gap:3px;font-size:10px}.nav-btn .ico{font-size:22px}.nav-btn.active{color:#d6a0ff}
+.nav-btn.create .ico{width:44px;height:44px;display:grid;place-items:center;margin-top:-19px;border-radius:50%;font-size:27px;color:white;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 0 23px #b04fff77}
+.modal-backdrop{position:fixed;inset:0;z-index:20;background:#05030ccc;display:grid;place-items:center;padding:18px}
+.modal{width:min(420px,100%);border:1px solid var(--line);border-radius:21px;padding:21px;background:#191431;box-shadow:0 25px 90px #000b}
+.modal h2{font-size:19px;margin:0 0 15px}.modal .field{margin-bottom:12px}
+.modal-actions{display:flex;gap:9px;margin-top:14px}.modal-actions button{flex:1}
+.file-label{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px dashed #ffffff3d;border-radius:12px;padding:12px;width:100%;font-size:11px;color:#ddd4ef}
+.toast{font-size:11px;color:var(--green);min-height:17px;margin-top:8px}
+@media(max-width:600px){.app{padding:13px 13px 100px}.topbar{margin-bottom:14px}.brand{font-size:20px}.profile-hero{padding:16px}.avatar{width:68px;height:68px;border-radius:21px}.player-info h1{font-size:19px}.stats{gap:7px}.stat{padding:12px 3px}.stat b{font-size:21px}.menu{grid-template-columns:1fr}.menu-btn{min-height:68px}.wallet{padding:13px}.return-card{padding:15px}}
+</style>
+</head>
+<body>
+<section id="authScreen" class="auth-wrap">
+ <div class="auth-card">
+  <div class="brand"><div class="brandmark">🎮</div>Game lover</div>
+  <h1 id="authTitle">Welcome, Player!</h1><p class="sub" id="authSubtitle">Create your player account or sign in to continue.</p>
+  <div class="tabs"><button id="loginTab" class="tab active" type="button">LOG IN</button><button id="registerTab" class="tab" type="button">REGISTER</button></div>
+  <form id="loginForm">
+   <div class="field"><label>Email Address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="player@example.com" required></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Your password" required></div>
+   <button class="btn full" type="submit">LOG IN TO GAME LOVER →</button>
+   <div id="loginMsg" class="message"></div>
+  </form>
+  <form id="registerForm" class="hidden">
+   <div class="field"><label>Player Name</label><input id="regName" maxlength="40" placeholder="Choose your player name" required></div>
+   <div class="field"><label>Email Address</label><input id="regEmail" type="email" autocomplete="email" placeholder="player@example.com" required></div>
+   <div class="field"><label>Password</label><input id="regPassword" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required></div>
+   <div class="field"><label>Confirm Password</label><input id="regConfirm" type="password" minlength="6" autocomplete="new-password" placeholder="Enter password again" required></div>
+   <button class="btn full" type="submit">CREATE PLAYER ACCOUNT →</button>
+   <div id="regMsg" class="message"></div>
+  </form>
+  <p class="auth-note">Demo version: account data is stored in this browser only. A production service needs a secure backend, database and verified password-reset system.</p>
+ </div>
+</section>
+
+<main id="playerApp" class="app hidden">
+ <header class="topbar"><div class="brand"><div class="brandmark">🎮</div>Game lover</div><button id="logoutBtn" class="btn ghost">Log Out ↗</button></header>
+
+ <section class="profile-hero">
+  <div class="profile-head">
+   <div class="avatar-wrap"><img id="profileAvatar" class="avatar hidden" alt="Profile picture"><div id="avatarInitial" class="avatar">G</div><button class="avatar-edit" id="changePhoto" title="Change profile picture">✎</button></div>
+   <div class="player-info"><h1 id="playerName">Player</h1><p id="playerEmail">player@example.com</p><span class="pill">🎮 GAME LOVER PLAYER</span></div>
+  </div>
+  <div class="profile-actions"><button class="btn" id="editProfile">✎ Edit Profile</button><span class="pill">🟢 Player account</span></div>
+ </section>
+
+ <div class="meta-row">
+  <span class="meta-chip">🇧🇩 <span id="countryLabel">Bangladesh</span></span>
+  <span class="meta-chip">📖 <span id="languageLabel">English-Bengali</span></span>
+ </div>
+
+ <section class="stats">
+  <div class="stat"><b id="friendsCount">0</b><span>Friends</span></div>
+  <div class="stat"><b id="followingCount">0</b><span>Following</span></div>
+  <div class="stat"><b id="followersCount">0</b><span>Followers</span></div>
+ </section>
+
+ <section class="wallets">
+  <div class="wallet diamond"><span>My Diamonds</span><b id="diamondsCount">0</b></div>
+  <div class="wallet beans"><span>My Beans</span><b id="beansCount">0</b></div>
+ </section>
+ <div class="return-card"><b>Consumption Return</b><strong>💎 <span id="returnCount">0</span> ◷　›</strong></div>
+
+ <div class="section-label">MY GAME SPACE</div>
+ <section class="menu">
+  <button class="menu-btn" data-page="Messages"><span class="menu-icon">💬</span><span class="menu-copy"><b>Messages</b><small>Your conversations</small></span><span class="menu-value">0</span><span class="arrow">›</span></button>
+  <button class="menu-btn" data-page="My Level"><span class="menu-icon">🏅</span><span class="menu-copy"><b>My Level</b><small>Your player level</small></span><span class="menu-value">Lv0</span><span class="arrow">›</span></button>
+  <button class="menu-btn" data-page="My Tasks"><span class="menu-icon">📋</span><span class="menu-copy"><b>My Tasks</b><small>Daily tasks and rewards</small></span><span class="menu-value">0</span><span class="arrow">›</span></button>
+  <button class="menu-btn" data-page="My Invitation"><span class="menu-icon">💌</span><span class="menu-copy"><b>My Invitation</b><small>Invite friends and earn</small></span><span class="menu-value">0</span><span class="arrow">›</span></button>
+  <button class="menu-btn" data-page="My Profile"><span class="menu-icon">👤</span><span class="menu-copy"><b>My Profile</b><small>Manage your player profile</small></span><span class="arrow">›</span></button>
+  <button class="menu-btn" data-page="Settings"><span class="menu-icon">⚙️</span><span class="menu-copy"><b>Settings</b><small>Account and preferences</small></span><span class="arrow">›</span></button>
+ </section>
+ <section id="detailPanel" class="panel hidden"><h2 id="detailTitle"></h2><p id="detailDescription"></p><button id="closeDetail" class="btn ghost">Close</button></section>
+</main>
+
+<nav id="bottomNav" class="bottom-nav hidden"><div class="nav-inner">
+ <button class="nav-btn active" data-nav="Live"><span class="ico">♡</span>Live</button>
+ <button class="nav-btn" data-nav="Party"><span class="ico">♧</span>Party</button>
+ <button class="nav-btn create" data-nav="Create"><span class="ico">＋</span>Create</button>
+ <button class="nav-btn" data-nav="Moments"><span class="ico">▷</span>Moments</button>
+ <button class="nav-btn" data-nav="Me"><span class="ico">●</span>Me</button>
+</div></nav>
+
+<div id="profileModal" class="modal-backdrop hidden">
+ <div class="modal">
+  <h2>Edit Your Player Profile</h2>
+  <div class="field"><label>Player Name</label><input id="editName" maxlength="40" placeholder="Your display name"></div>
+  <div class="field"><label>Country</label><select id="editCountry"><option>Bangladesh</option><option>India</option><option>Pakistan</option><option>Nepal</option><option>Other</option></select></div>
+  <div class="field"><label>Language</label><select id="editLanguage"><option>English-Bengali</option><option>বাংলা</option><option>English</option></select></div>
+  <label class="file-label">📷 Choose Profile Picture<input id="photoInput" type="file" accept="image/*" hidden></label>
+  <div id="modalMsg" class="toast"></div>
+  <div class="modal-actions"><button class="btn ghost" id="cancelEdit">Cancel</button><button class="btn" id="saveProfile">Save Changes</button></div>
+ </div>
+</div>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const ACCOUNTS='gameLover_player_accounts_v2',SESSION='gameLover_player_session_v2';
+ let active=null,pendingPhoto=null;
+ const read=()=>{try{const x=JSON.parse(localStorage.getItem(ACCOUNTS)||'[]');return Array.isArray(x)?x:[]}catch{return []}};
+ const write=a=>localStorage.setItem(ACCOUNTS,JSON.stringify(a));
+ const msg=(id,t,ok=false)=>{$(id).textContent=t;$(id).className='message'+(ok?' ok':'')};
+ async function hash(p){if(crypto.subtle){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}return 'demo:'+p}
+ function switchAuth(mode){
+  const reg=mode==='register';$('loginForm').classList.toggle('hidden',reg);$('registerForm').classList.toggle('hidden',!reg);
+  $('loginTab').classList.toggle('active',!reg);$('registerTab').classList.toggle('active',reg);
+  $('authTitle').textContent=reg?'Create Your Player Account':'Welcome, Player!';
+  $('authSubtitle').textContent=reg?'Join Game lover and start your gaming journey.':'Log in to open your personal player profile.';
+ }
+ function showPlayer(){ $('authScreen').classList.add('hidden');$('playerApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');window.scrollTo(0,0);renderProfile(); }
+ function renderProfile(){
+  if(!active)return;
+  $('playerName').textContent=active.name;$('playerEmail').textContent=active.email;
+  $('countryLabel').textContent=active.country||'Bangladesh';$('languageLabel').textContent=active.language||'English-Bengali';
+  $('friendsCount').textContent=active.friends??0;$('followingCount').textContent=active.following??0;$('followersCount').textContent=active.followers??0;
+  $('diamondsCount').textContent=active.diamonds??0;$('beansCount').textContent=active.beans??0;$('returnCount').textContent=active.consumptionReturn??0;
+  $('avatarInitial').textContent=(active.name||'G').trim().charAt(0).toUpperCase();
+  if(active.photo){$('profileAvatar').src=active.photo;$('profileAvatar').classList.remove('hidden');$('avatarInitial').classList.add('hidden')}
+  else{$('profileAvatar').classList.add('hidden');$('avatarInitial').classList.remove('hidden')}
+ }
+ function persist(){const a=read();const i=a.findIndex(x=>x.id===active.id);if(i>=0)a[i]=active;write(a)}
+ $('loginTab').onclick=()=>switchAuth('login');$('registerTab').onclick=()=>switchAuth('register');
+ $('registerForm').onsubmit=async e=>{
+  e.preventDefault();msg('regMsg','');
+  const name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),pass=$('regPassword').value;
+  if(name.length<2){msg('regMsg','Please enter a player name.');return}
+  if(pass!==$('regConfirm').value){msg('regMsg','Passwords do not match.');return}
+  if(pass.length<6){msg('regMsg','Password must be at least 6 characters.');return}
+  const accounts=read();if(accounts.some(a=>a.email===email)){msg('regMsg','This email is already registered. Please log in.');return}
+  active={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,email,passwordHash:await hash(pass),country:'Bangladesh',language:'English-Bengali',photo:'',friends:0,following:0,followers:0,diamonds:0,beans:0,consumptionReturn:0,level:0,tasks:0,invitations:0,createdAt:new Date().toISOString()};
+  accounts.push(active);write(accounts);localStorage.setItem(SESSION,active.id);showPlayer();
+ };
+ $('loginForm').onsubmit=async e=>{
+  e.preventDefault();msg('loginMsg','');
+  const email=$('loginEmail').value.trim().toLowerCase(),pass=await hash($('loginPassword').value);
+  const user=read().find(a=>a.email===email);
+  if(!user){msg('loginMsg','Account not found. Please register first.');return}
+  if(user.passwordHash!==pass){msg('loginMsg','Incorrect password. Please try again.');return}
+  active=user;localStorage.setItem(SESSION,user.id);showPlayer();
+ };
+ $('logoutBtn').onclick=()=>{localStorage.removeItem(SESSION);active=null;$('playerApp').classList.add('hidden');$('bottomNav').classList.add('hidden');$('authScreen').classList.remove('hidden');switchAuth('login')};
+ function openEdit(){
+  $('editName').value=active.name;$('editCountry').value=active.country||'Bangladesh';$('editLanguage').value=active.language||'English-Bengali';pendingPhoto=null;$('modalMsg').textContent='';$('profileModal').classList.remove('hidden');
+ }
+ $('editProfile').onclick=openEdit;$('changePhoto').onclick=openEdit;
+ $('photoInput').onchange=e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!f.type.startsWith('image/')){$('modalMsg').textContent='Please choose an image file.';return}
+  if(f.size>5*1024*1024){$('modalMsg').textContent='Image must be smaller than 5 MB.';return}
+  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{
+   const canvas=document.createElement('canvas'),max=320,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);pendingPhoto=canvas.toDataURL('image/jpeg',.78);$('modalMsg').textContent='Photo selected. Save changes to apply.';
+  };img.src=reader.result};reader.readAsDataURL(f);
+ };
+ $('saveProfile').onclick=()=>{
+  const name=$('editName').value.trim();if(name.length<2){$('modalMsg').textContent='Name must be at least 2 characters.';return}
+  active.name=name;active.country=$('editCountry').value;active.language=$('editLanguage').value;if(pendingPhoto)active.photo=pendingPhoto;
+  try{persist();renderProfile();$('profileModal').classList.add('hidden')}catch(err){$('modalMsg').textContent='Could not save profile. Try a smaller photo.'}
+ };
+ $('cancelEdit').onclick=()=>$('profileModal').classList.add('hidden');
+ $('profileModal').onclick=e=>{if(e.target===$('profileModal'))$('profileModal').classList.add('hidden')};
+ const descriptions={
+  'Messages':'Your messages and conversations will appear here. New message and chat services can be connected to the platform backend.',
+  'My Level':'Your current level is 0. Complete eligible activities to gain experience and level up.',
+  'My Tasks':'Your task list starts at 0. Daily missions and reward tracking can be activated here.',
+  'My Invitation':'Your invitation count starts at 0. A unique referral code can be generated after referral services are connected.',
+  'My Profile':'This is your personal Game lover profile. Use Edit Profile to change your player name, country, language or profile picture.',
+  'Settings':'Account preferences, password management, privacy controls and notification settings will be available here.'
+ };
+ document.querySelectorAll('.menu-btn').forEach(b=>b.onclick=()=>{
+  const page=b.dataset.page;$('detailTitle').textContent=page;$('detailDescription').textContent=descriptions[page]||'This section will be available soon.';$('detailPanel').classList.remove('hidden');$('detailPanel').scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ $('closeDetail').onclick=()=>$('detailPanel').classList.add('hidden');
+ document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  const page=b.dataset.nav;
+  if(page==='Me'){window.scrollTo({top:0,behavior:'smooth'});return}
+  $('detailTitle').textContent=page;$('detailDescription').textContent=page==='Live'?'Live rooms and player streams will appear here.':page==='Party'?'Create or join a gaming party with friends.':page==='Create'?'Create a post, share a moment or start a new activity.':'Share and explore community moments.';
+  $('detailPanel').classList.remove('hidden');$('detailPanel').scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ try{const sid=localStorage.getItem(SESSION);const u=read().find(a=>a.id===sid);if(u){active=u;showPlayer()}}catch{}
+})();
+</script>
+</body>
+</html>
