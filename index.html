@@ -241,6 +241,58 @@
 #detailPanel.profile-page .myprofile-edit{width:100%;margin:16px 0 0;min-height:48px}
 @media(max-width:600px){#detailPanel.profile-page .myprofile-content{padding:16px 14px 105px}#detailPanel.profile-page .myprofile-card{padding:15px;align-items:flex-start}#detailPanel.profile-page .myprofile-avatar{width:108px;height:108px;border-radius:25px}}
 
+
+/* Refined Game Lover profile card: large avatar + identity on the right */
+.profile-hero{padding:18px 18px 16px;border-radius:27px;background:linear-gradient(120deg,#54216f80 0%,#21152f 48%,#15152b 100%);border:1px solid #ffffff26;box-shadow:0 16px 42px #0005,inset 0 1px 0 #ffffff12}
+.profile-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 35%,#d83fc52b,transparent 42%),radial-gradient(circle at 100% 0%,#7650ff20,transparent 45%)}
+.profile-head{align-items:center;gap:18px;z-index:1}
+.avatar{width:132px;height:132px;border-radius:30px;border:2px solid #ffffff45;box-shadow:0 8px 24px #0005;background:linear-gradient(135deg,#ff4fa4,#995cff);font-size:38px}
+.player-info{min-width:0;flex:1;position:relative;z-index:1}
+.player-info h1{font-size:clamp(20px,4.4vw,27px);font-weight:900;line-height:1.15;margin:0 0 9px;color:#fff}
+.player-id-line{font-size:12px;letter-spacing:.3px;color:#cfc2e9;margin:0 0 10px}
+.player-id-line b{font-size:13px;color:#f0ddff;letter-spacing:.8px}
+.player-account-line{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff22;background:#ffffff0d;border-radius:30px;padding:7px 11px;color:#e9def8;font-size:11px;font-weight:750}
+.player-level-line{margin-top:8px;color:#c8b7e7;font-size:12px;font-weight:700}
+.player-intro-wrap{position:relative;z-index:1;margin:15px 2px 0;padding:12px 14px;border-radius:16px;border:1px solid #ffffff20;background:#09071655}
+.player-intro-label{font-size:10px;color:#d9b5ff;font-weight:900;letter-spacing:1.1px;margin:0 0 5px}
+.player-intro{font-size:13px;line-height:1.6;color:#f0e8fb;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.profile-actions{display:none}
+@media(max-width:600px){.profile-hero{padding:15px 14px;border-radius:23px}.profile-head{gap:13px;align-items:center}.avatar{width:116px;height:116px;border-radius:25px}.player-info h1{font-size:20px}.player-id-line{font-size:10px}.player-id-line b{font-size:11px}.player-account-line{font-size:10px;padding:6px 9px}.player-level-line{font-size:11px}.player-intro-wrap{margin-top:13px;padding:11px 12px}}
+@media(max-width:380px){.avatar{width:100px;height:100px;border-radius:22px}.profile-head{gap:11px}.player-info h1{font-size:18px}.player-account-line{font-size:9px}}
+
+
+/* Balanced profile header: equal visual space for photo and identity */
+.profile-head{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+  align-items:center !important;
+  column-gap:18px !important;
+}
+.avatar-wrap{justify-self:center;}
+.player-info{
+  width:100%; min-width:0; flex:none;
+  text-align:center;
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center;
+}
+.player-info h1,.player-id-line,.player-account-line,.player-level-line{
+  max-width:100%; text-align:center;
+}
+.player-id-line{overflow-wrap:anywhere;}
+.player-account-line{justify-content:center;}
+@media(max-width:600px){
+  .profile-head{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);column-gap:14px !important;}
+  .avatar{width:clamp(100px,31vw,124px);height:clamp(100px,31vw,124px);}
+  .player-info h1{font-size:clamp(17px,5vw,21px);}
+  .player-id-line{font-size:11px;}
+  .player-id-line b{font-size:12px;}
+}
+@media(max-width:360px){
+  .profile-head{column-gap:9px !important;}
+  .avatar{width:94px;height:94px;}
+  .player-info h1{font-size:16px;}
+  .player-account-line{font-size:9px;padding:6px 7px;}
+}
 </style>
 </head>
 <body>
@@ -308,9 +360,10 @@
  <section class="profile-hero">
   <div class="profile-head">
    <div class="avatar-wrap"><img id="profileAvatar" class="avatar hidden" alt="Profile picture"><div id="avatarInitial" class="avatar">G</div></div>
-   <div class="player-info"><h1 id="playerName">Player</h1><div class="player-id-line">ID NO: <b id="playerUserId">GL-00000000</b></div><div class="player-intro-label">SELF INTRODUCTION</div><p class="player-intro" id="playerIntro">নিজের সম্পর্কে কিছু লিখুন।</p></div>
+   <div class="player-info"><h1 id="playerName">Player</h1><div class="player-id-line">ID NO: <b id="playerUserId">GL-00000000</b></div><div class="player-account-line">🟢 PLAYER ACCOUNT</div><div class="player-level-line">🏅 LEVEL <span id="profileLevel">0</span></div></div>
   </div>
-  <div class="profile-actions"><span class="pill">🟢 Player account</span></div>
+  <div id="playerIntroWrap" class="player-intro-wrap hidden"><div class="player-intro-label">SELF INTRODUCTION</div><p class="player-intro" id="playerIntro"></p></div>
+  <div class="profile-actions"></div>
  </section>
 
  <div class="meta-row">
@@ -386,7 +439,8 @@
  function showPlayer(){ $('authScreen').classList.add('hidden');$('playerApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');window.scrollTo(0,0);renderProfile(); }
  function renderProfile(){
   if(!active)return;
-  $('playerName').textContent=active.name;$('playerUserId').textContent=active.userCode||'GL-'+String(active.id||'').replace(/[^a-z0-9]/gi,'').slice(0,8).toUpperCase();$('playerIntro').textContent=active.selfIntroduction||'নিজের সম্পর্কে কিছু লিখুন।';
+  $('playerName').textContent=active.name;$('playerUserId').textContent=active.userCode||'GL-'+String(active.id||'').replace(/[^a-z0-9]/gi,'').slice(0,8).toUpperCase();
+  const intro=(active.selfIntroduction||'').trim();$('playerIntro').textContent=intro;$('playerIntroWrap').classList.toggle('hidden',!intro);$('profileLevel').textContent=active.level??0;
   $('countryLabel').textContent=active.country||'Bangladesh';$('languageLabel').textContent=active.language||'English-Bengali';
   $('friendsCount').textContent=active.friends??0;$('followingCount').textContent=active.following??0;$('followersCount').textContent=active.followers??0;
   $('diamondsCount').textContent=active.diamonds??0;$('beansCount').textContent=active.beans??0;$('returnCount').textContent=active.consumptionReturn??0;
